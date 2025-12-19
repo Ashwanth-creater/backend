@@ -13,7 +13,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/users")
-@CrossOrigin(origins = "http://localhost:5173", allowCredentials = "true")
+@CrossOrigin(origins = {"http://localhost:5173","https://bankmanagement-mu.vercel.app/"}, allowCredentials = "true")
 public class UserController {
 
     @Autowired
