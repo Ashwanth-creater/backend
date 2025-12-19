@@ -1,0 +1,40 @@
+plugins {
+    id 'java'
+    id 'application'  // Use application plugin instead of spring-boot
+}
+
+group = 'com.bank.backend'
+version = '1.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Spring Boot 3.1.6 dependencies directly
+    implementation 'org.springframework.boot:spring-boot-starter-web:3.1.6'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa:3.1.6'
+    implementation 'org.springframework.boot:spring-boot-autoconfigure:3.1.6'
+
+    // MySQL
+    runtimeOnly 'mysql:mysql-connector-java:8.0.33'
+
+    // Lombok
+    compileOnly 'org.projectlombok:lombok:1.18.30'
+    annotationProcessor 'org.projectlombok:lombok:1.18.30'
+}
+
+application {
+    mainClass = 'com.bank.backend.BackendApplication'
+}
+
+// Create a fat jar
+jar {
+    manifest {
+        attributes 'Main-Class': 'com.bank.backend.BackendApplication'
+    }
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
